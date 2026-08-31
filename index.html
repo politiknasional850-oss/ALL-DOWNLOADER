@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Downloader</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fdf6e3;
+      --surface: #ffffff;
+      --border: #000;
+      --shadow: 6px 6px 0 #000;
+      --shadow-sm: 4px 4px 0 #000;
+      --radius: 18px;
+      --radius-sm: 12px;
+      --spacing: 8px;
+      --yellow: #ffde59;
+      --pink: #ff6b6b;
+      --green: #6bcb77;
+      --blue: #4d9de0;
+      --purple: #9b5de5;
+      --orange: #ff9f1c;
+      --cyan: #00e5ff;
+      --twitter-blue: #1da1f2;
+      --youtube-red: #ff0000;
+      --pinterest-red: #e60023;
+      --black: #000;
+      --white: #fff;
+      --gray: #f0f0f0;
+      --text: #111;
+      --text-muted: #555;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-bottom: 80px;
+    }
+    .app-container {
+      width: 100%;
+      max-width: 1200px;
+      padding: 20px 16px 40px;
+      flex: 1;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 40px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.5rem;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .logo i { font-size: 1.8rem; }
+    .header-actions { display: flex; gap: 12px; }
+    .icon-btn {
+      background: var(--white);
+      border: 3px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.2s ease;
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .icon-btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 #000; }
+    .hero { margin-bottom: 50px; }
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -1px;
+      margin-bottom: 20px;
+      color: var(--black);
+    }
+    .download-bar { display: flex; gap: 12px; flex-wrap: wrap; max-width: 650px; }
+    .input-wrapper { position: relative; flex: 1; min-width: 220px; }
+    .input-icon {
+      position: absolute; left: 15px; top: 50%; transform: translateY(-50%);
+      color: #888; font-size: 1.1rem; pointer-events: none;
+    }
+    .url-input {
+      width: 100%; background: var(--white); border: 3px solid var(--border);
+      border-radius: 14px; padding: 16px 16px 16px 45px; font-size: 1rem;
+      font-weight: 600; color: var(--text); box-shadow: var(--shadow);
+      transition: all 0.2s ease; outline: none;
+    }
+    .url-input:focus { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 #000; }
+    .url-input::placeholder { color: #aaa; font-weight: 500; }
+    .btn-download {
+      background: var(--yellow); border: 3px solid var(--border); border-radius: 14px;
+      padding: 16px 28px; font-weight: 800; font-size: 1.1rem; color: var(--black);
+      cursor: pointer; box-shadow: var(--shadow); transition: all 0.2s ease;
+      white-space: nowrap; display: flex; align-items: center; gap: 8px;
+    }
+    .btn-download:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 #000; background: #ffd23f; }
+    .btn-download:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 #000; }
+    .section-title { font-size: 2rem; font-weight: 800; margin-bottom: 30px; letter-spacing: -1px; }
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 24px;
+    }
+    .tool-card {
+      background: var(--white); border: 3px solid var(--border); border-radius: var(--radius);
+      box-shadow: var(--shadow); padding: 20px; display: flex; flex-direction: column;
+      text-decoration: none; color: var(--text); transition: all 0.2s ease;
+      position: relative; overflow: hidden; min-height: 180px;
+    }
+    .tool-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 6px;
+      background: var(--accent, #ccc);
+    }
+    .tool-card:hover { transform: translate(-4px, -4px); box-shadow: 10px 10px 0 #000; }
+    .tool-card .card-icon { font-size: 2.5rem; margin-bottom: 12px; color: var(--accent, #000); }
+    .tool-card h3 { font-weight: 800; font-size: 1.3rem; margin-bottom: 6px; }
+    .tool-card p { color: var(--text-muted); font-weight: 500; font-size: 0.9rem; flex: 1; }
+    .tool-card .arrow { position: absolute; right: 16px; bottom: 16px; font-size: 1.2rem; }
+    .tool-tiktok { --accent: var(--cyan); }
+    .tool-instagram { --accent: #ff3d81; }
+    .tool-spotify { --accent: #1db954; }
+    .tool-pinterest { --accent: var(--pinterest-red); }
+    .tool-twitter { --accent: var(--twitter-blue); }
+    .tool-youtube { --accent: var(--youtube-red); }
+    .history-section, .about-section { margin-top: 50px; padding-top: 30px; border-top: 2px solid #ddd; }
+    .footer {
+      margin-top: 50px; padding-top: 20px; border-top: 2px solid #ddd;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 10px; color: var(--text-muted); font-size: 0.9rem;
+    }
+    .footer .logo-small { display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--text); }
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; background: var(--white);
+      border-top: 3px solid var(--border); display: flex; justify-content: space-around;
+      align-items: center; height: 70px; box-shadow: 0 -4px 0 rgba(0,0,0,0.1); z-index: 100;
+    }
+    .bottom-nav a {
+      flex: 1; text-align: center; color: #777; text-decoration: none; font-weight: 600;
+      font-size: 0.8rem; display: flex; flex-direction: column; align-items: center;
+      gap: 4px; padding: 8px 0; transition: all 0.2s ease; border-radius: 12px; margin: 0 4px;
+    }
+    .bottom-nav a i { font-size: 1.4rem; }
+    .bottom-nav a.active { color: var(--black); background: #f0f0f0; font-weight: 700; }
+    .bottom-nav a.active i { color: var(--accent-active, #000); }
+    @media (min-width: 768px) {
+      .bottom-nav {
+        max-width: 600px; left: 50%; transform: translateX(-50%);
+        border-radius: 20px 20px 0 0; border: 3px solid var(--border); border-bottom: none;
+      }
+      .app-container { padding-bottom: 120px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <header class="header">
+      <a href="index.html" class="logo">
+        <i class="fas fa-cloud-download-alt"></i>
+        <span>All Downloader</span>
+      </a>
+      <div class="header-actions">
+        <button class="icon-btn" aria-label="Pengaturan"><i class="fas fa-gear"></i></button>
+        <button class="icon-btn" aria-label="Cari"><i class="fas fa-search"></i></button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <h1>Save now.<br>Find anytime.</h1>
+      <div class="download-bar">
+        <div class="input-wrapper">
+          <span class="input-icon"><i class="fas fa-link"></i></span>
+          <input type="url" class="url-input" placeholder="Paste link to download">
+        </div>
+        <button class="btn-download"><i class="fas fa-download"></i> Download</button>
+      </div>
+    </section>
+
+    <h2 class="section-title" id="tools">All Tools</h2>
+    <div class="tools-grid">
+      <a href="tiktok.html" class="tool-card tool-tiktok">
+        <i class="fab fa-tiktok card-icon"></i>
+        <h3>TikTok Downloader</h3>
+        <p>Download video, audio, dan slideshows</p>
+        <i class="fas fa-arrow-right arrow"></i>
+      </a>
+      <a href="instagram.html" class="tool-card tool-instagram">
+        <i class="fab fa-instagram card-icon"></i>
+        <h3>Instagram Downloader</h3>
+        <p>Download photo, video, reels, story, IGTV</p>
+        <i class="fas fa-arrow-right arrow"></i>
+      </a>
+      <a href="spotify.html" class="tool-card tool-spotify">
+        <i class="fab fa-spotify card-icon"></i>
+        <h3>Spotify Downloader</h3>
+        <p>Download lagu, album, playlist</p>
+        <i class="fas fa-arrow-right arrow"></i>
+      </a>
+      <a href="pinterest.html" class="tool-card tool-pinterest">
+        <i class="fab fa-pinterest card-icon"></i>
+        <h3>Pinterest Downloader</h3>
+        <p>Download gambar dan video dari Pinterest</p>
+        <i class="fas fa-arrow-right arrow"></i>
+      </a>
+      <a href="twitter.html" class="tool-card tool-twitter">
+        <i class="fab fa-twitter card-icon"></i>
+        <h3>Twitter / X Downloader</h3>
+        <p>Download video, GIF, audio dari X</p>
+        <i class="fas fa-arrow-right arrow"></i>
+      </a>
+      <a href="youtube.html" class="tool-card tool-youtube">
+        <i class="fab fa-youtube card-icon"></i>
+        <h3>YouTube Downloader</h3>
+        <p>Download video dan audio dari YouTube</p>
+        <i class="fas fa-arrow-right arrow"></i>
+      </a>
+    </div>
+
+    <div class="history-section" id="history">
+      <h2 class="section-title">Riwayat Download</h2>
+      <p style="color: var(--text-muted);">Belum ada riwayat download.</p>
+    </div>
+
+    <div class="about-section" id="about">
+      <h2 class="section-title">Tentang All Downloader</h2>
+      <p style="color: var(--text-muted); max-width: 600px;">
+        All Downloader adalah platform all-in-one untuk mengunduh konten dari berbagai media sosial.
+        Dibuat dengan desain modern, cepat, dan mudah digunakan.
+      </p>
+    </div>
+
+    <footer class="footer">
+      <div class="logo-small">
+        <i class="fas fa-cloud-download-alt"></i>
+        <span>All Downloader</span>
+      </div>
+      <span>© 2025 All Downloader. All rights reserved.</span>
+      <span>v1.0.0</span>
+    </footer>
+  </div>
+
+  <nav class="bottom-nav">
+    <a href="index.html" class="active"><i class="fas fa-home"></i> Home</a>
+    <a href="#tools"><i class="fas fa-th-large"></i> Tools</a>
+    <a href="#history"><i class="fas fa-history"></i> History</a>
+    <a href="#about"><i class="fas fa-info-circle"></i> About</a>
+  </nav>
+
+  <script>
+    document.querySelector('.btn-download').addEventListener('click', () => {
+      const input = document.querySelector('.url-input');
+      if (input.value.trim() === '') {
+        alert('Masukkan link terlebih dahulu');
+      } else {
+        alert('Link diterima! Proses download akan dimulai...');
+      }
+    });
+  </script>
+</body>
+</html>
